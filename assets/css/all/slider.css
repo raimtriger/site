@@ -1,0 +1,73 @@
+.slider {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: auto;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.slider-track {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.slide {
+  min-width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  text-align: center;
+}
+
+.slider-nav {
+  width: 100%;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.dots span {
+  height: 8px;
+  width: 8px;
+  margin: 0 5px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+
+.dots span.active {
+  background-color: #717171;
+}
+
+.prev-btn, .next-btn {
+  background-color: var(--bs-border-color-translucent);
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  display: none;
+}
+
+@media screen and (min-width: 768px) {
+  .slide {
+    min-width: 33.3333%;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .prev-btn, .next-btn {
+    display: block;
+  }
+}
+
+.img-button-slider {
+  height: 12px;
+}
+

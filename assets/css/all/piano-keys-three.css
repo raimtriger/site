@@ -1,0 +1,47 @@
+#piano-keys-three-one-left {
+  height: 60px;
+  border: solid;
+  border-width: 1px;
+  border-color: #ffffff;
+  width: 240px;
+  border-top-right-radius: 10px;
+  border-bottom-right-radius: 10px;
+  border-left-width: 0px;
+  background-color: #232323;
+  transition: background-color 0.3s linear;
+}
+
+#piano-keys-three-right {
+  height: 60px;
+  border: solid;
+  border-width: 1px;
+  border-color: #ffffff;
+  width: 240px;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+  border-right-width: 0px;
+  background-color: #232323;
+  transition: background-color 0.3s linear;
+}
+
+#piano-keys-three-one-left:hover, #piano-keys-three-right:hover {
+  background-color: #171717;
+}
+
+#piano-keys-three {
+  z-index: 1;
+  position: relative;
+  margin-top: 40px;
+}
+
+@media (max-width: 992px) {
+  #piano-keys-three {
+    display: none !important;
+  }
+}
+
+#piano-keys-three-two {
+  margin-top: 62px;
+  margin-bottom: 62px;
+}
+

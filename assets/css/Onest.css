@@ -1,0 +1,89 @@
+@font-face {
+	font-family: 'Onest';
+	src: url(../../assets/fonts/Onest-d85aba768326fe186d284d551154e5f7.woff2) format('woff2'),
+	url(../../assets/fonts/Onest-7141dd7681896c15dcc7f6e1270b5809.woff) format('woff');
+	font-weight: 1;
+	font-style: normal;
+	font-display: auto;
+}
+
+@font-face {
+	font-family: 'Onest';
+	src: url(../../assets/fonts/Onest-571cd1476ff4cdbbbfb79be401dfc5f6.woff2) format('woff2'),
+	url(../../assets/fonts/Onest-8cac5a7d35d4ca346442dcbdf14e7b71.woff) format('woff');
+	font-weight: 100;
+	font-style: normal;
+	font-display: auto;
+}
+
+@font-face {
+	font-family: 'Onest';
+	src: url(../../assets/fonts/Onest-6288344669bbcb7d160550c4433fb92c.woff2) format('woff2'),
+	url(../../assets/fonts/Onest-e70f6b9702f3b88372f37d2f1339be7f.woff) format('woff');
+	font-weight: 200;
+	font-style: normal;
+	font-display: auto;
+}
+
+@font-face {
+	font-family: 'Onest';
+	src: url(../../assets/fonts/Onest-99fc14883f02fe29f23024d3b5d3f70d.woff2) format('woff2'),
+	url(../../assets/fonts/Onest-74d2d72aa8ab8a808eb018bd4638a401.woff) format('woff');
+	font-weight: 300;
+	font-style: normal;
+	font-display: auto;
+}
+
+@font-face {
+	font-family: 'Onest';
+	src: url(../../assets/fonts/Onest-d85aba768326fe186d284d551154e5f7.woff2) format('woff2'),
+	url(../../assets/fonts/Onest-7141dd7681896c15dcc7f6e1270b5809.woff) format('woff');
+	font-weight: 400;
+	font-style: normal;
+	font-display: auto;
+}
+
+@font-face {
+	font-family: 'Onest';
+	src: url(../../assets/fonts/Onest-ba12b7cf6803a8922449e701d82d4bd4.woff2) format('woff2'),
+	url(../../assets/fonts/Onest-9248a6e5c02e0fbb47a2f5972f659e05.woff) format('woff');
+	font-weight: 500;
+	font-style: normal;
+	font-display: auto;
+}
+
+@font-face {
+	font-family: 'Onest';
+	src: url(../../assets/fonts/Onest-dd7c217c399d8e0a6bf48adec97c9713.woff2) format('woff2'),
+	url(../../assets/fonts/Onest-2d0661dda6e5589d9558f135e49dc81e.woff) format('woff');
+	font-weight: 600;
+	font-style: normal;
+	font-display: auto;
+}
+
+@font-face {
+	font-family: 'Onest';
+	src: url(../../assets/fonts/Onest-e26dfc32db734f9544f4e802a19aa571.woff2) format('woff2'),
+	url(../../assets/fonts/Onest-be5fdc56728ed11b149cb178b27d4d6a.woff) format('woff');
+	font-weight: 700;
+	font-style: normal;
+	font-display: auto;
+}
+
+@font-face {
+	font-family: 'Onest';
+	src: url(../../assets/fonts/Onest-4ea891be0aedc5eecb177114ff2aac22.woff2) format('woff2'),
+	url(../../assets/fonts/Onest-388cd8cc0b24092cd1ee37488a3a1c9d.woff) format('woff');
+	font-weight: 800;
+	font-style: normal;
+	font-display: auto;
+}
+
+@font-face {
+	font-family: 'Onest';
+	src: url(../../assets/fonts/Onest-0a01a244cd779fe6d2ce2e1debf61b0a.woff2) format('woff2'),
+	url(../../assets/fonts/Onest-a9fb5652d678993fcdf0ee563dd89122.woff) format('woff');
+	font-weight: 900;
+	font-style: normal;
+	font-display: auto;
+}
