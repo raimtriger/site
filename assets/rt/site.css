@@ -187,7 +187,7 @@ a:hover>.pic img,a.pic:hover img{transform:scale(1.03)}
 
 /* связь */
 .call{margin-top:90px;background:#121212 url(img/dark.webp) 50% 45%/cover;color:var(--paper);text-align:center;padding:130px 20px 140px}
-.call .h{width:min(560px,86vw);margin:0 auto 30px}
+.call .h{transform:translateX(-2%);width:min(560px,86vw);margin:0 auto 30px}
 .call p{font-size:20px;margin-bottom:30px}
 .go{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 .call .btn{border-color:var(--paper);min-width:210px;background:rgba(20,20,20,.55)}
@@ -228,6 +228,12 @@ dialog .btn{display:flex;margin:14px auto 0;color:var(--paper);border-color:var(
  .call{margin-top:64px;padding:104px 20px 112px}
 }
 @media(max-width:560px){
+ .top nav{flex-wrap:nowrap;justify-content:space-between;gap:0;padding:0 14px}
+ .top a[href="index.html"]{display:none}
+ .top a{font-size:clamp(11px,3.45vw,15px);white-space:nowrap;border:0;padding:14px 0 13px}
+ .top [aria-current]{text-decoration:underline;text-underline-offset:5px}
+ html{scroll-padding-top:52px}
+ footer .soc{gap:2px 24px}footer .soc a{padding:11px 0 9px}
  .wide{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:34px}
  .tot{grid-template-columns:1fr 1fr}
  .st th:nth-child(4),.st td:nth-child(4){display:none}
