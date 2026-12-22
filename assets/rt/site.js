@@ -1,11 +1,12 @@
 // Плеер: один трек за раз, файл грузится только по нажатию
 let now = null;
+const en = document.documentElement.lang === 'en', PLAY = en ? 'Play: ' : 'Включить: ', PAUSE = en ? 'Pause: ' : 'Пауза: ';
 const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 
 document.querySelectorAll('.tr').forEach(row => {
   const btn = row.querySelector('.pl'), out = row.querySelector('time'), bar = row.querySelector('input');
   const audio = new Audio();
-  const name = btn.getAttribute('aria-label').replace('Включить: ', '');
+  const name = btn.getAttribute('aria-label').replace(PLAY, '');
   audio.preload = 'none';
   audio.src = row.dataset.src;
   btn.onclick = () => {
@@ -15,8 +16,8 @@ document.querySelectorAll('.tr').forEach(row => {
     row.classList.add('used');
     audio.play().catch(() => row.classList.remove('on'));
   };
-  audio.onplay = () => { row.classList.add('on'); btn.setAttribute('aria-label', 'Пауза: ' + name); };
-  audio.onpause = () => { row.classList.remove('on'); btn.setAttribute('aria-label', 'Включить: ' + name); };
+  audio.onplay = () => { row.classList.add('on'); btn.setAttribute('aria-label', PAUSE + name); };
+  audio.onpause = () => { row.classList.remove('on'); btn.setAttribute('aria-label', PLAY + name); };
   audio.ontimeupdate = () => {
     if (!audio.duration) return;
     const p = audio.currentTime / audio.duration * 100;

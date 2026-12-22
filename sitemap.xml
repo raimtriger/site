@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://raimtriger.com/</loc></url>
-  <url><loc>https://raimtriger.com/performances.html</loc></url>
-  <url><loc>https://raimtriger.com/production.html</loc></url>
-  <url><loc>https://raimtriger.com/lessons.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://raimtriger.com/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://raimtriger.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://raimtriger.com/en/"/></url>
+  <url><loc>https://raimtriger.com/en/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://raimtriger.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://raimtriger.com/en/"/></url>
+  <url><loc>https://raimtriger.com/performances.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://raimtriger.com/performances.html"/><xhtml:link rel="alternate" hreflang="en" href="https://raimtriger.com/en/performances.html"/></url>
+  <url><loc>https://raimtriger.com/en/performances.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://raimtriger.com/performances.html"/><xhtml:link rel="alternate" hreflang="en" href="https://raimtriger.com/en/performances.html"/></url>
+  <url><loc>https://raimtriger.com/production.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://raimtriger.com/production.html"/><xhtml:link rel="alternate" hreflang="en" href="https://raimtriger.com/en/production.html"/></url>
+  <url><loc>https://raimtriger.com/en/production.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://raimtriger.com/production.html"/><xhtml:link rel="alternate" hreflang="en" href="https://raimtriger.com/en/production.html"/></url>
+  <url><loc>https://raimtriger.com/lessons.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://raimtriger.com/lessons.html"/><xhtml:link rel="alternate" hreflang="en" href="https://raimtriger.com/en/lessons.html"/></url>
+  <url><loc>https://raimtriger.com/en/lessons.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://raimtriger.com/lessons.html"/><xhtml:link rel="alternate" hreflang="en" href="https://raimtriger.com/en/lessons.html"/></url>
 </urlset>
