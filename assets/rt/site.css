@@ -75,7 +75,7 @@ a:hover>.pic img,a.pic:hover img{transform:scale(1.03)}
 .gt p{margin:0;color:var(--mute);max-width:34em}
 .gt .gl{font-size:clamp(23px,2.5vw,30px);line-height:1.25;color:var(--ink);margin-bottom:8px}
 .gb{display:grid;gap:14px}
-.gig .pic img{height:min(56vw,600px);object-fit:cover;object-position:50% 0}
+.gig .pic img{height:auto}
 .gig+.who{margin-top:34px}
 
 /* проекты */
