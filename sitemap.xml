@@ -1,15 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-    <url>
-        <loc>/</loc>
-    </url>
-    <url>
-        <loc>/lessons.html</loc>
-    </url>
-    <url>
-        <loc>/performances.html</loc>
-    </url>
-    <url>
-        <loc>/production.html</loc>
-    </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://raimtriger.com/</loc></url>
+  <url><loc>https://raimtriger.com/performances.html</loc></url>
+  <url><loc>https://raimtriger.com/production.html</loc></url>
+  <url><loc>https://raimtriger.com/lessons.html</loc></url>
 </urlset>

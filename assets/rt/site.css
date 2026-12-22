@@ -38,28 +38,49 @@ button{font:inherit;color:inherit;cursor:pointer}
 .torn{position:relative;overflow:hidden}
 .torn::after{content:"";position:absolute;inset:auto 0 -1px;height:44px;background:#fff;-webkit-mask:url(img/torn.png) 0 0/1174px 44px repeat-x;mask:url(img/torn.png) 0 0/1174px 44px repeat-x}
 .torn.up::before{content:"";position:absolute;z-index:1;inset:-1px 0 auto;height:44px;background:#fff;transform:scaleY(-1);-webkit-mask:url(img/torn.png) 300px 0/1174px 44px repeat-x;mask:url(img/torn.png) 300px 0/1174px 44px repeat-x}
-.reel video{width:100%;height:min(68vh,720px);object-fit:cover;object-position:50% 35%;filter:grayscale(1) contrast(1.08)}
+.reel video{width:100%;height:min(68vh,720px);object-fit:cover;object-position:50% 60%;filter:grayscale(1) contrast(1.08)}
 
 section{padding:76px 0 0}
 h1,h2,h3{margin:0;font-weight:700}
 h2{font:700 clamp(24px,2.7vw,32px)/1.15 Mont,sans-serif;letter-spacing:.01em;text-transform:uppercase;margin-bottom:28px}
 h3{font-size:24px;line-height:1.2}
 
-/* услуги */
+/* карточки */
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:20px}
 .pic{display:block;overflow:hidden;border-radius:16px;background:#e6e4df}
 .pic img{width:100%;transition:transform .5s var(--ease)}
-.serv{display:grid;grid-template-columns:1fr 1fr;gap:34px}
-.serv a{display:block;text-decoration:none;transition:transform .3s var(--ease)}
-.serv a:hover{transform:translateY(-4px)}
-.serv a:hover .pic img{transform:scale(1.04)}
-.serv .big{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.25fr;gap:34px;align-items:center;padding:22px}
-.serv .big h3{font-size:36px}
-.serv .big .t{padding-left:14px}
-.serv .t p{color:var(--mute);margin:10px 0 12px;max-width:32em}
-.serv a:not(.big) .t{padding:16px 2px 0}
+a:hover>.pic img,a.pic:hover img{transform:scale(1.03)}
 .price{font-size:20px}
 .price b{font-size:1.2em}
+.go.l{justify-content:flex-start}
+
+/* песни */
+.songs{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center}
+.songs .ph img{width:100%}
+
+/* выступления */
+.gig{padding:16px}
+.gt{display:grid;grid-template-columns:1fr auto;gap:26px 50px;align-items:end;padding:26px 14px 12px}
+.gt p{margin:0;color:var(--mute);max-width:34em}
+.gt .gl{font-size:clamp(23px,2.5vw,30px);line-height:1.25;color:var(--ink);margin-bottom:8px}
+.gb{display:grid;gap:14px}
+.gig .pic img{height:min(56vw,600px);object-fit:cover;object-position:50% 45%}
+.gig+.who{margin-top:34px}
+
+/* проекты */
+.mone{display:grid;grid-template-columns:7fr 5fr;gap:44px;align-items:center;margin-bottom:48px}
+.mone h3{font-size:34px}
+.mone p{font-size:20px;margin:12px 0 20px}
+.lk{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lk a{display:block;padding:13px 0;border-bottom:1px solid var(--line);font-weight:700;text-decoration:none;transition:color .2s}
+.lk a:hover{color:var(--red)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.duo a{text-decoration:none}
+.duo .t{padding:16px 2px 0}
+.duo .t p{color:var(--mute);margin:8px 0 10px;max-width:32em}
+.duo h3{min-height:29px}
+.ml{width:200px;height:auto}
+.u{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 
 /* цифры */
 .nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:20px;border-block:1px solid var(--line);padding:28px 0}
@@ -98,7 +119,7 @@ h3{font-size:24px;line-height:1.2}
 
 .strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 max(20px,(100vw - 1180px)/2) 18px;scroll-padding-inline:max(20px,(100vw - 1180px)/2);scrollbar-width:thin;scrollbar-color:#b9b6b0 transparent}
 .strip>*{flex:none;scroll-snap-align:start;border-radius:14px}
-.strip>img{width:min(380px,74vw)}
+.strip>img{height:min(500px,108vw);width:auto;max-width:none}
 .strip .vid{width:min(250px,60vw);aspect-ratio:9/16;height:auto}
 
 /* разделы */
@@ -159,10 +180,10 @@ dialog .btn{display:flex;margin:14px auto 0;color:var(--paper);border-color:var(
  .hero{padding-top:44px}.logo{margin-bottom:28px}.lead{margin-bottom:34px}
  .reel video{height:56vw;min-height:250px}
  section{padding-top:56px}
- .serv{gap:28px 14px}
- .serv .big,.two,.side,.intro,.plans{grid-template-columns:minmax(0,1fr)}
- .serv .big{gap:16px;padding:12px 12px 20px}.serv .big .pic{order:-1}.serv .big .t{padding-left:4px}.serv .big h3{font-size:28px}
- .two,.side{gap:26px}
+ .songs,.gt,.mone,.two,.side,.intro,.plans{grid-template-columns:minmax(0,1fr)}
+ .two,.side,.songs,.mone{gap:26px}
+ .duo{gap:28px 16px}
+ .gig{padding:12px}.gt{padding:18px 6px 10px}
  .side h2{margin-bottom:0}
  .media article{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px 0 24px}
  .quotes{columns:1}
@@ -171,7 +192,8 @@ dialog .btn{display:flex;margin:14px auto 0;color:var(--paper);border-color:var(
  .call{margin-top:64px;padding:104px 20px 112px}
 }
 @media(max-width:560px){
- .serv{grid-template-columns:minmax(0,1fr)}
+ .duo{grid-template-columns:minmax(0,1fr)}
+ .gig .btn,.act .btn{width:100%}
  .nums{grid-template-columns:minmax(0,1fr);gap:14px}
  .nums div{display:flex;justify-content:space-between;align-items:baseline}.nums b{font-size:22px}
  .rows dt{font-size:19px}.rows dt small{display:block;margin:0}.rows dd{font-size:22px}

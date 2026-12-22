@@ -31,7 +31,7 @@ document.querySelectorAll('.tr').forEach(row => {
 const box = document.getElementById('box');
 if (box) {
   const v = box.querySelector('video');
-  document.querySelectorAll('.vid').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.vid, .show').forEach(b => b.onclick = () => {
     if (now) now.pause();
     v.src = b.dataset.src;
     box.showModal();
