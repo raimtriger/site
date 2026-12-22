@@ -1,0 +1,49 @@
+// Плеер: один трек за раз, файл грузится только по нажатию
+let now = null;
+const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+document.querySelectorAll('.tr').forEach(row => {
+  const btn = row.querySelector('.pl'), out = row.querySelector('time'), bar = row.querySelector('input');
+  const audio = new Audio();
+  const name = btn.getAttribute('aria-label').replace('Включить: ', '');
+  audio.preload = 'none';
+  audio.src = row.dataset.src;
+  btn.onclick = () => {
+    if (!audio.paused) return audio.pause();
+    if (now && now !== audio) now.pause();
+    now = audio;
+    row.classList.add('used');
+    audio.play().catch(() => row.classList.remove('on'));
+  };
+  audio.onplay = () => { row.classList.add('on'); btn.setAttribute('aria-label', 'Пауза: ' + name); };
+  audio.onpause = () => { row.classList.remove('on'); btn.setAttribute('aria-label', 'Включить: ' + name); };
+  audio.ontimeupdate = () => {
+    if (!audio.duration) return;
+    const p = audio.currentTime / audio.duration * 100;
+    bar.value = p;
+    bar.style.setProperty('--p', p + '%');
+    out.textContent = mmss(audio.duration - audio.currentTime);
+  };
+  bar.oninput = () => { if (audio.duration) audio.currentTime = bar.value / 100 * audio.duration; };
+});
+
+// Видео открывается поверх страницы
+const box = document.getElementById('box');
+if (box) {
+  const v = box.querySelector('video');
+  document.querySelectorAll('.vid').forEach(b => b.onclick = () => {
+    if (now) now.pause();
+    v.src = b.dataset.src;
+    box.showModal();
+    v.play().catch(() => {});
+  });
+  box.onclick = e => { if (e.target !== v) box.close(); };
+  box.onclose = () => { v.pause(); v.removeAttribute('src'); v.load(); };
+}
+
+// Ролик на первом экране играет, только пока он виден
+const reel = document.querySelector('.reel video');
+if (reel) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { reel.removeAttribute('autoplay'); reel.pause(); }
+  else new IntersectionObserver(([e]) => e.isIntersecting ? reel.play().catch(() => {}) : reel.pause()).observe(reel);
+}
