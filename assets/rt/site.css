@@ -103,6 +103,13 @@ a:hover>.pic img,a.pic:hover img{transform:scale(1.03)}
 .duo .t p{color:var(--mute);margin:8px 0 10px;max-width:32em}
 .duo h3{min-height:29px}
 .ml{width:200px;height:auto}
+.proj{row-gap:46px}
+.proj h3{display:flex;align-items:center;height:34px;min-height:0}
+.ml.l7{width:190px}.ml.lt{width:170px}.ml.ld{width:126px}
+.wide{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;border-top:1px solid var(--line);padding-top:40px}
+.wide .t{padding:0}
+.wide h3{font-size:34px}
+.wide p{font-size:20px}
 .u{font-weight:700;text-decoration:underline;text-underline-offset:4px}
 
 /* цифры */
@@ -221,6 +228,7 @@ dialog .btn{display:flex;margin:14px auto 0;color:var(--paper);border-color:var(
  .call{margin-top:64px;padding:104px 20px 112px}
 }
 @media(max-width:560px){
+ .wide{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:34px}
  .tot{grid-template-columns:1fr 1fr}
  .st th:nth-child(4),.st td:nth-child(4){display:none}
  .st td,.st tbody th{font-size:17px}.st thead th{font-size:13px}
