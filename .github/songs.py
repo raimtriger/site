@@ -1,6 +1,6 @@
 """Берёт названия песен из SETLIST и обновляет assets/songs.json. Тексты песен не сохраняет."""
 import json, sys, urllib.request
-API = 'https://api.duddl.ru/setlist-api/rep/demo'
+API = 'https://api.duddl.ru/setlist-api/rep/mxzm3jd0jhxv2'
 OUT = 'assets/songs.json'
 try:
     d = json.load(urllib.request.urlopen(urllib.request.Request(API, headers={'User-Agent': 'raimtriger-site'}), timeout=30))
