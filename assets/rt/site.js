@@ -48,3 +48,16 @@ if (reel) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { reel.removeAttribute('autoplay'); reel.pause(); }
   else new IntersectionObserver(([e]) => e.isIntersecting ? reel.play().catch(() => {}) : reel.pause()).observe(reel);
 }
+
+// Цели Яндекс Метрики
+const goal = n => { if (window.ym) ym(115323653, 'reachGoal', n); };
+document.addEventListener('click', e => {
+  const x = e.target.closest('a, button');
+  if (!x) return;
+  const h = x.getAttribute('href') || '', d = x.dataset.src || '';
+  if (h === '#contact' && x.classList.contains('btn')) goal('date');
+  else if (h === 'https://t.me/raimtriger') goal('telegram');
+  else if (h.startsWith('https://wa.me/')) goal('whatsapp');
+  else if (d.includes('showreel')) goal('showreel');
+  else if (/music\.yandex|vk\.ru\/artist|music\.apple|open\.spotify/.test(h)) goal('music');
+});
