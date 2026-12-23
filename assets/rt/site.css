@@ -245,6 +245,29 @@ dialog .btn{display:flex;margin:14px auto 0;color:var(--paper);border-color:var(
 h1.logo a{display:block;height:100%}
 footer .logo{width:120px;margin:26px auto 14px;animation:none}
 
+.rep p a{color:var(--ink);font-weight:700}
+
+/* репертуар целиком */
+h1.big{font:700 clamp(34px,6vw,68px)/1.05 Mont,sans-serif;text-transform:uppercase;margin-bottom:22px}
+.slt p{font-size:21px;max-width:32em}
+#sq{-webkit-appearance:none;appearance:none;width:min(560px,100%);height:52px;padding:0 16px;border:1px solid var(--ink);border-radius:2px;background:none;color:var(--ink);font:400 19px RC,sans-serif}
+.sl{padding-top:44px}.sl>div+div{margin-top:56px}
+.sl ul{margin:0;padding:0;list-style:none;columns:3;column-gap:40px}
+.sl li{break-inside:avoid;border-top:1px solid var(--line)}
+.sl label{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;cursor:pointer;flex-direction:row-reverse}
+.sl label span{flex:1;font-size:19px;line-height:1.2}
+.sl small{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.sl input{-webkit-appearance:none;appearance:none;flex:none;width:26px;height:26px;margin:0;border:1px solid var(--ink);border-radius:50%;cursor:pointer}
+.sl input:checked{background:var(--red);border-color:var(--red);box-shadow:inset 0 0 0 5px var(--paper)}
+.sl input:checked+span{font-weight:700}
+.sl .none{font-size:19px}
+.pick{position:sticky;bottom:0;z-index:15;margin-top:50px;background:var(--ink);color:var(--paper);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.pick[hidden]{display:none}
+.pick .w{display:flex;align-items:center;gap:12px 18px}.pick b{color:#fff;font-size:22px}
+.pick .clr{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:10px 0;margin-right:auto;font-size:16px}
+.pick .btn{min-height:46px;padding:0 22px;border-color:var(--paper);color:var(--paper)}.pick .btn.f{color:var(--ink)}.pick .btn.f::before{background:var(--paper)}
+.pick .btn:not(.f):hover{background:var(--paper);color:var(--ink)}
+
 /* букинг */
 .bk{border-bottom:1px solid var(--line);padding:20px 0}.bk .w{display:flex;justify-content:space-between;align-items:center;gap:20px}
 .bk .logo{width:150px;margin:0;animation:none}.bk .btn{min-height:44px;padding:0 20px}
@@ -272,6 +295,7 @@ footer .logo{width:120px;margin:26px auto 14px;animation:none}
  .side h2{margin-bottom:0}
  .media article{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px 0 24px}
  .quotes{columns:1}
+ .sl ul{columns:2}
  .bkh{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:34px}
  .page{padding-top:30px}
  .cover img{height:62vw;object-fit:cover}
@@ -298,7 +322,9 @@ footer .logo{width:120px;margin:26px auto 14px;animation:none}
  .intro .btn,.act .btn{width:100%}
  .act .h2{flex:1;width:auto;padding:0 10px}
  .plan{padding:24px 20px}
- .rep ol{columns:1}
+ .rep ol,.sl ul{columns:1}
+ .pick .w{flex-wrap:wrap;gap:4px 12px}.pick .btn{flex:1 1 40%;padding:0 8px;white-space:nowrap}
+ #sq{width:100%}
  #ask form{padding:22px 18px 18px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}

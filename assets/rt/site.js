@@ -82,3 +82,45 @@ if (ask && ask.showModal) {
   ask.querySelector('.x').onclick = () => ask.close();
   ask.addEventListener('click', e => { if (e.target === ask) ask.close(); });
 }
+
+// Репертуар: поиск, выбор песен и сообщение со списком
+const all = document.getElementById('songs-all');
+if (all) {
+  const bar = document.getElementById('pick'), q = document.getElementById('sq'), id = s => s.a + '|' + s.t, nm = s => s.toLowerCase().replace(/ё/g, 'е');
+  let list = [], sel = new Set();
+  try { sel = new Set(JSON.parse(localStorage.getItem('songs') || '[]')); } catch (e) {}
+  const read = () => [...all.querySelectorAll('li')].map(li => ({ a: li.querySelector('small').textContent, t: li.querySelector('span').firstChild.data }));
+  const count = () => {
+    const on = list.filter(s => sel.has(id(s)));
+    bar.hidden = !on.length;
+    bar.querySelector('b').textContent = on.length;
+    const text = encodeURIComponent([en ? 'Hello Raim! We would like to sing:' : 'Здравствуйте, Раим! Хотим спеть:', ...on.map((s, i) => (i + 1) + '. ' + s.t + (on.length > 30 ? '' : ', ' + s.a))].join('\n'));
+    bar.querySelector('[data-to=tg]').href = 'https://t.me/raimtriger?text=' + text;
+    bar.querySelector('[data-to=wa]').href = 'https://wa.me/79999661089?text=' + text;
+    try { localStorage.setItem('songs', JSON.stringify([...sel])); } catch (e) {}
+  };
+  const filter = () => {
+    const v = nm(q.value.trim()); let n = 0;
+    all.querySelectorAll('[data-g]').forEach(g => {
+      let m = 0;
+      g.querySelectorAll('li').forEach(li => { const ok = !v || nm(li.textContent).includes(v); li.hidden = !ok; m += ok; });
+      g.hidden = !m; n += m;
+    });
+    all.querySelector('.none').hidden = !!n;
+  };
+  const draw = l => {
+    list = l;
+    for (const g of ['cov', 'own']) {
+      all.querySelector('[data-g=' + g + '] ul').replaceChildren(...l.filter(s => (s.a === 'RAIM TRIGER') === (g === 'own')).map(s => {
+        const li = document.createElement('li'), lb = document.createElement('label'), c = document.createElement('input'), sp = document.createElement('span'), sm = document.createElement('small');
+        c.type = 'checkbox'; c.checked = sel.has(id(s)); c.onchange = () => { c.checked ? sel.add(id(s)) : sel.delete(id(s)); count(); };
+        sm.textContent = s.a; sp.append(s.t, sm); lb.append(c, sp); li.append(lb); return li;
+      }));
+    }
+    count(); filter();
+  };
+  draw(read());
+  q.oninput = filter;
+  bar.querySelector('.clr').onclick = () => { sel.clear(); draw(list); };
+  fetch('/assets/songs.json', { cache: 'no-cache' }).then(r => r.json()).then(l => { if (l.length > 50 && JSON.stringify(l) !== JSON.stringify(list.map(s => ({ t: s.t, a: s.a })))) draw(l); }).catch(() => {});
+}

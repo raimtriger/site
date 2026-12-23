@@ -1,0 +1,27 @@
+name: Песни из SETLIST
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    paths: ['.github/**']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  songs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/songs.py
+      - name: Сохранить, если список изменился
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git diff --quiet -- assets/songs.json && echo "без изменений" && exit 0
+          git config user.name "songs-bot"
+          git config user.email "songs-bot@users.noreply.github.com"
+          git commit -m "Список песен из SETLIST" -- assets/songs.json
+          git pull --rebase -q
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
