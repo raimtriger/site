@@ -5,7 +5,7 @@ OUT = 'assets/songs.json'
 try:
     d = json.load(urllib.request.urlopen(urllib.request.Request(API, headers={'User-Agent': 'raimtriger-site'}), timeout=30))
 except Exception as e:
-    print('SETLIST не ответил, список оставляю прежним:', e); sys.exit(0)
+    print('::warning::SETLIST не ответил, список оставляю прежним:', e); sys.exit(0)
 norm = lambda s: s.lower().replace('ё', 'е').strip()
 seen, songs = set(), []
 for s in d.get('songs', []):
@@ -13,9 +13,9 @@ for s in d.get('songs', []):
     k = norm(a) + '|' + norm(t)
     if t and k not in seen:
         seen.add(k); songs.append({'t': t, 'a': a})
-print('в SETLIST песен:', len(songs))
+print('::notice::в SETLIST песен:', len(songs))
 if len(songs) < 50:
-    print('слишком мало, похоже на сбой, список не трогаю'); sys.exit(0)
+    print('::warning::слишком мало, похоже на сбой, список не трогаю'); sys.exit(0)
 songs.sort(key=lambda s: (norm(s['a']), norm(s['t'])))
 with open(OUT, 'w', encoding='utf-8') as f:
     json.dump(songs, f, ensure_ascii=False, indent=0)
