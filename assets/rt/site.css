@@ -242,6 +242,9 @@ dialog .btn{display:flex;margin:14px auto 0;color:var(--paper);border-color:var(
 #ask .btn{margin:0;padding:0 12px;color:var(--ink);border-color:var(--ink)}#ask .btn.f{color:var(--paper)}#ask .btn:not(.f):hover{color:var(--paper)}
 #ask .hint{font-size:15px;line-height:1.35;color:var(--mute);margin:14px 0 0}
 
+h1.logo a{display:block;height:100%}
+footer .logo{width:120px;margin:26px auto 14px;animation:none}
+
 /* букинг */
 .bk{border-bottom:1px solid var(--line);padding:20px 0}.bk .w{display:flex;justify-content:space-between;align-items:center;gap:20px}
 .bk .logo{width:150px;margin:0;animation:none}.bk .btn{min-height:44px;padding:0 20px}
