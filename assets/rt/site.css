@@ -171,6 +171,7 @@ a:hover>.pic img,a.pic:hover img{transform:scale(1.03)}
 .note{color:var(--mute);font-size:16px;margin-top:20px}
 .note p{margin-bottom:.4em}
 .act{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
+.lk .pr{display:flex}.lk .pr a{flex:1}
 .plans{display:grid;grid-template-columns:5fr 6fr;gap:24px;align-items:start}
 .plan{padding:30px}
 .plan.d{background:linear-gradient(rgba(18,18,18,.62),rgba(18,18,18,.62)),#121212 url(img/dark.webp) 20% 60%/1500px;color:var(--paper);border-color:var(--ink)}
@@ -248,6 +249,7 @@ dialog .btn{display:flex;margin:14px auto 0;color:var(--paper);border-color:var(
  .nums div{display:flex;justify-content:space-between;align-items:baseline}.nums b{font-size:22px}
  .rows dt{font-size:19px}.rows dt small{display:block;margin:0}.rows dd{font-size:22px}
  .intro .btn,.act .btn{width:100%}
+ .act .h2{flex:1;width:auto;padding:0 10px}
  .plan{padding:24px 20px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
