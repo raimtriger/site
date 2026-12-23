@@ -131,3 +131,10 @@ if (all) {
   bar.querySelector('.clr').onclick = () => { sel.clear(); draw(list); };
   fetch('/assets/songs.json', { cache: 'no-cache' }).then(r => r.json()).then(l => { if (l.length > 50 && JSON.stringify(l) !== JSON.stringify(list.map(s => ({ t: s.t, a: s.a })))) draw(l); }).catch(() => {});
 }
+
+// Видео с выступлений каждый раз в новом порядке, шоурил всегда первый
+document.querySelectorAll('[data-mix]').forEach(m => {
+  const v = [...m.children].slice(1);
+  for (let i = v.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [v[i], v[j]] = [v[j], v[i]]; }
+  m.append(...v);
+});
