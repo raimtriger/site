@@ -27,7 +27,7 @@
 <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="assets/rt/font/roboto-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/rt/site.css?v=16">
+<link rel="stylesheet" href="assets/rt/site.css?v=17">
 <!-- Yandex.Metrika counter -->
 <script>
 (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
@@ -53,7 +53,7 @@ ym(115323653,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 </ul><div class="act"><a class="btn f" href="https://music.yandex.ru/artist/10257411" target="_blank" rel="noopener">все песни на Яндекс Музыке</a><a class="btn" href="https://vk.ru/artist/7538816830816791438" target="_blank" rel="noopener">все песни в VK Музыке</a><a class="btn h2" href="https://music.apple.com/ru/artist/raim-triger/1189926978" target="_blank" rel="noopener">Apple Music</a><a class="btn h2" href="https://open.spotify.com/artist/1IUkjlM4hvKQVhmIUXVRh4" target="_blank" rel="noopener">Spotify</a></div></div></section>
 <section class="w"><h2>выступления</h2><div class="gig panel"><a class="pic" href="performances.html"><img src="assets/rt/img/c-perf.webp" width="1360" height="850" alt="Раим играет на рояле с завязанными глазами" loading=lazy></a>
 <div class="gt"><div><p class="gl">Рояль на вечер или <b>пиано-караоке</b>, где поёт весь зал</p><p>Слова песен гости видят на экране или у себя в телефоне. Корпоратив, юбилей, свадьба, день рождения. Формат обсуждаем под ваш вечер</p></div>
-<div class="gb"><div class="price">от <b>90 000 ₽</b></div><div class="go l"><a class="btn f" href="#contact">проверить дату</a><button class="btn show" type="button" data-src="booking/showreel.mp4">шоурил, 30 секунд</button><a class="btn" href="performances.html">цены и видео</a></div></div></div></div>
+<div class="gb"><div class="price">от <b>90 000 ₽</b></div><div class="go l"><a class="btn f ask" href="#contact">проверить дату</a><button class="btn show" type="button" data-src="booking/showreel.mp4">шоурил, 30 секунд</button><a class="btn" href="performances.html">цены и видео</a></div></div></div></div>
 <div class="who"><span>Т-БАНК</span><span>АВИТО</span><span>S7</span><span>TUTU</span><span>ЯНДЕКС ЛАВКА</span><span>ЛУКОЙЛ</span><span>PANORAMA360</span></div></section>
 <section class="w two"><div class="pic"><img src="assets/rt/img/about.webp" width="960" height="1100" alt="Раим Тригер" loading=lazy></div><div><h2>обо мне</h2><p>привет, меня зовут <b>Раим</b></p><p>я профессионально владею фортепиано, пою и сочиняю песни, обучался классической и джазовой музыке</p><p>мечтаю собрать <b>более 5 000 человек</b> на своём сольном концерте, запустить своё шоу по разным городам России и помогать молодым музыкантам реализовываться через музыку</p><p>я снимаю видео-контент, выступаю, пишу музыку и текст, делаю аранжировки, организовываю шоу, преподаю и стараюсь вдохновлять людей</p></div></section>
 <section class="w"><div class="nums"><div><b>1 300 000 +</b>подписчиков</div><div><b>20 000 000 +</b>прослушиваний</div><div><b>4 000 000 +</b>слушателей</div></div></section>
@@ -84,6 +84,14 @@ ym(115323653,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:"dataLayer",
 </div>
 <footer><div class="soc"><a href="https://music.yandex.ru/artist/10257411" target="_blank" rel="noopener">Яндекс Музыка</a><a href="https://vk.com/raimtrigerofficial" target="_blank" rel="noopener">VK</a><a href="https://youtube.com/@raimtriger" target="_blank" rel="noopener">YouTube</a><a href="https://tiktok.com/@raimtriger" target="_blank" rel="noopener">TikTok</a><a href="https://t.me/raimtrigeroff" target="_blank" rel="noopener">Telegram</a><a href="https://l.likee.video/p/bgDmow" target="_blank" rel="noopener">Likee</a></div><p>RAIM TRIGER, пианист и артист, Москва</p><p class="ck">Сайт использует cookies и Яндекс Метрику, чтобы понимать, что вам интересно</p></footer>
 <dialog id="box" aria-label="Видео"><video controls playsinline></video><button class="btn" type="button">закрыть</button></dialog>
-<script src="assets/rt/site.js?v=16"></script>
+<dialog id="ask" aria-labelledby="ask-h"><form>
+<button class="x" type="button" aria-label="Закрыть"></button><h2 id="ask-h">проверить дату</h2>
+<label class="f"><span>дата</span><input type="date" name="date"></label>
+<fieldset><legend>повод</legend><div class="chips"><label><input type="radio" name="why" value="корпоратив"><span>корпоратив</span></label><label><input type="radio" name="why" value="свадьба"><span>свадьба</span></label><label><input type="radio" name="why" value="юбилей"><span>юбилей</span></label><label><input type="radio" name="why" value="день рождения"><span>день рождения</span></label><label><input type="radio" name="why" value="другое"><span>другое</span></label></div></fieldset>
+<fieldset><legend>формат</legend><div class="chips"><label><input type="radio" name="how" value="караоке"><span>караоке</span></label><label><input type="radio" name="how" value="живая музыка"><span>живая музыка</span></label><label><input type="radio" name="how" value="дуэт"><span>дуэт</span></label><label><input type="radio" name="how" value="кавер-группа"><span>кавер-группа</span></label><label><input type="radio" name="how" value="пока не знаю"><span>пока не знаю</span></label></div></fieldset>
+<div class="pair"><label class="f"><span>гостей</span><input type="number" name="num" min="1" max="5000" inputmode="numeric" placeholder="60"></label><label class="f"><span>площадка или район</span><input type="text" name="place" maxlength="80"></label></div>
+<div class="go2"><a class="btn f" data-to="tg" href="https://t.me/raimtriger" target="_blank" rel="noopener">в Telegram</a><a class="btn" data-to="wa" href="https://wa.me/79999661089" target="_blank" rel="noopener">в WhatsApp</a></div>
+<p class="hint">Откроется чат с готовым сообщением, останется нажать «отправить». Заполнять всё не обязательно</p></form></dialog>
+<script src="assets/rt/site.js?v=17"></script>
 </body>
 </html>

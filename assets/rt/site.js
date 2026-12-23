@@ -56,8 +56,29 @@ document.addEventListener('click', e => {
   if (!x) return;
   const h = x.getAttribute('href') || '', d = x.dataset.src || '';
   if (h === '#contact' && x.classList.contains('btn')) goal('date');
-  else if (h === 'https://t.me/raimtriger') goal('telegram');
+  else if (/^https:\/\/t\.me\/raimtriger(\?|$)/.test(h)) goal('telegram');
   else if (h.startsWith('https://wa.me/')) goal('whatsapp');
   else if (d.includes('showreel')) goal('showreel');
   else if (/music\.yandex|vk\.ru\/artist|music\.apple|open\.spotify/.test(h)) goal('music');
 });
+
+// Заявка: собираем готовое сообщение и открываем чат. Данные никуда не сохраняются
+const ask = document.getElementById('ask');
+if (ask && ask.showModal) {
+  const f = ask.querySelector('form'), T = en
+    ? { hi: 'Hello Raim! I would like to check a date', why: 'Occasion', how: 'Format', num: 'Guests', place: 'Venue' }
+    : { hi: 'Здравствуйте, Раим! Хочу проверить дату', why: 'Повод', how: 'Формат', num: 'Гостей', place: 'Площадка' };
+  const now0 = new Date(); f.date.min = new Date(now0 - now0.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  const fill = () => {
+    const v = n => (new FormData(f).get(n) || '').trim(), d = v('date');
+    const day = d && new Date(d + 'T12:00').toLocaleDateString(en ? 'en-GB' : 'ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+    const text = encodeURIComponent([T.hi + (day ? ': ' + day : ''), ...['why', 'how', 'num', 'place'].filter(v).map(n => T[n] + ': ' + v(n))].join('\n'));
+    ask.querySelector('[data-to=tg]').href = 'https://t.me/raimtriger?text=' + text;
+    ask.querySelector('[data-to=wa]').href = 'https://wa.me/79999661089?text=' + text;
+  };
+  f.oninput = fill; fill();
+  f.onsubmit = e => e.preventDefault();
+  document.querySelectorAll('.ask').forEach(b => b.addEventListener('click', e => { e.preventDefault(); ask.showModal(); }));
+  ask.querySelector('.x').onclick = () => ask.close();
+  ask.addEventListener('click', e => { if (e.target === ask) ask.close(); });
+}
