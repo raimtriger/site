@@ -91,19 +91,24 @@ if (ask && ask.showModal) {
 // Репертуар: поиск, выбор песен и сообщение со списком
 const all = document.getElementById('songs-all');
 if (all) {
-  const bar = document.getElementById('pick'), q = document.getElementById('sq'), id = s => s.a + '|' + s.t, nm = s => s.toLowerCase().replace(/ё/g, 'е');
+  const bar = document.getElementById('pick'), q = document.getElementById('sq'), wish = document.querySelector('#wish textarea'), id = s => s.a + '|' + s.t, nm = s => s.toLowerCase().replace(/ё/g, 'е');
   let list = [], sel = new Set();
   try { sel = new Set(JSON.parse(localStorage.getItem('songs') || '[]')); } catch (e) {}
+  try { wish.value = localStorage.getItem('wish') || ''; } catch (e) {}
   const read = () => [...all.querySelectorAll('li')].map(li => ({ a: li.querySelector('small').textContent, t: li.querySelector('span').firstChild.data }));
   const count = () => {
-    const on = list.filter(s => sel.has(id(s)));
-    bar.hidden = !on.length;
+    const on = list.filter(s => sel.has(id(s))), more = wish.value.split('\n').map(s => s.trim()).filter(Boolean);
+    bar.hidden = !on.length && !more.length;
+    bar.querySelector('i').hidden = !more.length;
+    bar.querySelector('.clr').style.visibility = on.length ? '' : 'hidden';
     bar.querySelector('b').textContent = on.length;
-    const text = encodeURIComponent([en ? 'Hello Raim! We would like to sing:' : 'Здравствуйте, Раим! Хотим спеть:', ...on.map((s, i) => (i + 1) + '. ' + s.t + (on.length > 30 ? '' : ', ' + s.a))].join('\n'));
+    const text = encodeURIComponent([
+      (en ? 'Hello Raim!' : 'Здравствуйте, Раим!') + (on.length ? (en ? ' We would like to sing:' : ' Хотим спеть:') : ''), ...on.map((s, i) => (i + 1) + '. ' + s.t + (on.length > 30 ? '' : ', ' + s.a)),
+      ...(more.length ? ['', en ? 'We would also like:' : 'А также мы хотели бы:', ...more.map(s => '• ' + s)] : [])].join('\n'));
     bar.querySelector('[data-to=tg]').href = 'https://t.me/raimtriger?text=' + text;
     bar.querySelector('[data-to=wa]').href = 'https://wa.me/79999661089?text=' + text;
     bar.querySelector('[data-to=ml]').href = mail(en ? 'Songs from raimtriger.com' : 'Песни с сайта raimtriger.com', text);
-    try { localStorage.setItem('songs', JSON.stringify([...sel])); } catch (e) {}
+    try { localStorage.setItem('songs', JSON.stringify([...sel])); localStorage.setItem('wish', wish.value); } catch (e) {}
   };
   const filter = () => {
     const v = nm(q.value.trim()), lg = document.querySelector('[name=lang]:checked').value; let n = 0;
@@ -125,6 +130,7 @@ if (all) {
     }
     count(); filter();
   };
+  wish.oninput = () => count();
   draw(read());
   q.oninput = filter;
   document.getElementById('lang').onchange = filter;
