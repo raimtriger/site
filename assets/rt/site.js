@@ -58,9 +58,13 @@ document.addEventListener('click', e => {
   if (h === '#contact' && x.classList.contains('btn')) goal('date');
   else if (/^https:\/\/t\.me\/raimtriger(\?|$)/.test(h)) goal('telegram');
   else if (h.startsWith('https://wa.me/')) goal('whatsapp');
+  else if (h.startsWith('mailto:')) goal('email');
   else if (d.includes('showreel')) goal('showreel');
   else if (/music\.yandex|vk\.ru\/artist|music\.apple|open\.spotify/.test(h)) goal('music');
 });
+
+// Письмо с готовой темой и текстом
+const mail = (subject, text) => 'mailto:raimtriger@yandex.ru?subject=' + encodeURIComponent(subject.replace(/^(Здравствуйте, Раим|Hello Raim)! /, '')) + '&body=' + text.replace(/%0A/g, '%0D%0A');
 
 // Заявка: собираем готовое сообщение и открываем чат. Данные никуда не сохраняются
 const ask = document.getElementById('ask');
@@ -75,6 +79,7 @@ if (ask && ask.showModal) {
     const text = encodeURIComponent([T.hi + (day ? ': ' + day : ''), ...['why', 'how', 'num', 'place'].filter(v).map(n => T[n] + ': ' + v(n))].join('\n'));
     ask.querySelector('[data-to=tg]').href = 'https://t.me/raimtriger?text=' + text;
     ask.querySelector('[data-to=wa]').href = 'https://wa.me/79999661089?text=' + text;
+    ask.querySelector('[data-to=ml]').href = mail(T.hi + (day ? ': ' + day : ''), text);
   };
   f.oninput = fill; fill();
   f.onsubmit = e => e.preventDefault();
@@ -97,13 +102,14 @@ if (all) {
     const text = encodeURIComponent([en ? 'Hello Raim! We would like to sing:' : 'Здравствуйте, Раим! Хотим спеть:', ...on.map((s, i) => (i + 1) + '. ' + s.t + (on.length > 30 ? '' : ', ' + s.a))].join('\n'));
     bar.querySelector('[data-to=tg]').href = 'https://t.me/raimtriger?text=' + text;
     bar.querySelector('[data-to=wa]').href = 'https://wa.me/79999661089?text=' + text;
+    bar.querySelector('[data-to=ml]').href = mail(en ? 'Songs from raimtriger.com' : 'Песни с сайта raimtriger.com', text);
     try { localStorage.setItem('songs', JSON.stringify([...sel])); } catch (e) {}
   };
   const filter = () => {
-    const v = nm(q.value.trim()); let n = 0;
+    const v = nm(q.value.trim()), lg = document.querySelector('[name=lang]:checked').value; let n = 0;
     all.querySelectorAll('[data-g]').forEach(g => {
       let m = 0;
-      g.querySelectorAll('li').forEach(li => { const ok = !v || nm(li.textContent).includes(v); li.hidden = !ok; m += ok; });
+      g.querySelectorAll('li').forEach(li => { const t = li.querySelector('span').firstChild.data, l = /[a-z]/i.test(t) && !/[а-яё]/i.test(t) ? 'en' : 'ru', ok = (!v || nm(li.textContent).includes(v)) && (!lg || lg === l); li.hidden = !ok; m += ok; });
       g.hidden = !m; n += m;
     });
     all.querySelector('.none').hidden = !!n;
@@ -121,6 +127,7 @@ if (all) {
   };
   draw(read());
   q.oninput = filter;
+  document.getElementById('lang').onchange = filter;
   bar.querySelector('.clr').onclick = () => { sel.clear(); draw(list); };
   fetch('/assets/songs.json', { cache: 'no-cache' }).then(r => r.json()).then(l => { if (l.length > 50 && JSON.stringify(l) !== JSON.stringify(list.map(s => ({ t: s.t, a: s.a })))) draw(l); }).catch(() => {});
 }
